@@ -6,11 +6,11 @@
 % to Overleaf -> New Project -> Upload Project, then press Recompile.
 % IEEEtran is built into Overleaf, so no extra files are needed.
 %
-% Figures: put screenshots next to this file with the names below
-% (fig_classroom.png, fig_robo.png, fig_entrance.png). Until then the
-% document still compiles and shows a grey placeholder box.
+% Figures: fig_classroom.png, fig_robo.png and fig_wrong.png must be
+% uploaded next to this file (they are in-game screenshots).
 %
-% Everything marked TODO must be filled in by the team with REAL data.
+% The only TODO left is the Demo and User Feedback section, which must be
+% written with the REAL results of the demo.
 % =====================================================================
 \documentclass[conference]{IEEEtran}
 \usepackage{graphicx}
@@ -117,12 +117,12 @@ Entrance screen, 4 languages & Team decision \\
 The game targets Meta Quest 2/3 and was built with Unity 6000.3.22f1 (Built-in Render Pipeline), the OpenXR plug-in, and the XR Interaction Toolkit 3.3. The scene is built from C\# at start-up from primitive shapes, so all positions, sizes, and rules live in one configuration file. Pure game logic (question generation, difficulty, helper decisions, translations) has no Unity dependencies and was tested outside Unity.
 
 \subsection{Interaction and game loop}
-The player sits at a virtual table (Fig.~\ref{fig:classroom}). Everything the left hand touches is on the left: the die, the SPIN handle, the wheel, and the robot. The menu for the right-hand ray is on the right. A turn is: grab and release the die (a scripted tumble so the die cannot fall off the table), the piece moves automatically, pull the SPIN handle, the wheel selects addition, subtraction, odd/even, a mini challenge, or a bonus star, and the child answers with the ray. A correct answer earns a star; a wrong answer shows the correct answer, a one-sentence explanation, and a ten-frame picture (red and blue counters for addition, taken-away counters for subtraction, counters in pairs for odd/even). There is no penalty. Every star flies from the game piece into a glass star jar on the table, so progress is always visible; at the finish the stars fly out one by one with a rising chime and form a spinning frame around the result panel. The reward exists only within the game (no currency, shop, or unlocks). The table height adapts to the player's eye height, and a thumbstick click re-centres the view.
+The player sits at a virtual table (Fig.~\ref{fig:classroom}). Everything the left hand touches is on the left: the die, the SPIN handle, the wheel, and the robot. The menu for the right-hand ray is on the right. A turn is: grab and release the die (a scripted tumble so the die cannot fall off the table), the piece moves automatically, pull the SPIN handle, the wheel selects addition, subtraction, odd/even, a mini challenge, or a bonus star, and the child answers with the ray. A correct answer earns a star; a wrong answer shows the correct answer, a one-sentence explanation, and a ten-frame picture (red and blue counters for addition, taken-away counters for subtraction, counters in pairs for odd/even). There is no penalty (Fig.~\ref{fig:wrong}). Every star flies from the game piece into a glass star jar on the table, so progress is always visible; at the finish the stars fly out one by one with a rising chime and form a spinning frame around the result panel. The reward exists only within the game (no currency, shop, or unlocks). The table height adapts to the player's eye height, and a thumbstick click re-centres the view.
 
 \begin{figure}[t]
 \centering
 \figorplaceholder{fig_classroom.png}{Player's view: board, die, wheel, Robo, question panel}
-\caption{The classroom from the seated player's view. TODO: replace with a headset screenshot.}
+\caption{In-game view of the classroom from the seated player's position: board, die, SPIN handle and wheel, Robo, and the question panel.}
 \label{fig:classroom}
 \end{figure}
 
@@ -134,13 +134,20 @@ On every second normal question, and on one of the three questions of every mini
 
 \begin{figure}[t]
 \centering
-\figorplaceholder{fig_robo.png}{Robo's speech bubble with Correct / Incorrect, and the ten-frame picture}
-\caption{Robo, the simulated AI Helper, and the picture explanation. TODO: replace with a headset screenshot.}
+\figorplaceholder{fig_robo.png}{Robo's speech bubble with Correct / Incorrect}
+\caption{Robo, the simulated AI Helper, suggests an answer; the child decides whether it is correct.}
 \label{fig:robo}
 \end{figure}
 
+\begin{figure}[t]
+\centering
+\figorplaceholder{fig_wrong.png}{Wrong answer with the ten-frame picture}
+\caption{After a wrong answer, the correct choice turns green and a ten-frame picture explains it.}
+\label{fig:wrong}
+\end{figure}
+
 \subsection{Accessibility, comfort, and languages}
-The game opens in a school hallway in front of the classroom door, where the child chooses English, Spanish, Turkish, or French and presses ``Enter the classroom''. The screen fades to black and the classroom appears with the child already seated; the camera is never moved through the world. In English, questions, instructions, and worked answers are read aloud from short clips generated offline with the Windows text-to-speech voice, joined word by word, so the headset needs no internet. Text is large and high-contrast, and sound effects, music, and haptics are optional. Our performance targets from the proposal are at least 72 frames per second and at most 100 draw calls and 750k triangles. TODO: report the values measured on the Quest (OVR Metrics Tool or Unity Profiler).
+The game opens in a school hallway in front of the classroom door, where the child chooses English, Spanish, Turkish, or French and presses ``Enter the classroom''. The screen fades to black and the classroom appears with the child already seated; the camera is never moved through the world. In English, questions, instructions, and worked answers are read aloud from short clips generated offline with the Windows text-to-speech voice, joined word by word, so the headset needs no internet. Text is large and high-contrast, and sound effects, music, and haptics are optional. Our performance targets from the proposal are at least 72 frames per second and at most 100 draw calls and 750k triangles. The scene is small (about 100 primitive shapes, one light, no shadows), but these values have not yet been measured on the headset.
 
 % ---------------------------------------------------------------------
 \section{Demo and User Feedback}
@@ -156,7 +163,7 @@ The game opens in a school hallway in front of the classroom door, where the chi
 
 % ---------------------------------------------------------------------
 \section{Discussion and Limitations}
-The prototype has not been evaluated with children, so we cannot make claims about learning gains; the demo with university students only tells us about usability and comfort. Headset use by children must follow the manufacturer's age requirements (ages 10 and up~\cite{metaparent}) and school policy, and sessions should be short and supervised~\cite{southgate2019,yu2018}. Because of the age requirement, the second graders for whom the original board game was designed cannot use the VR version; a non-VR (desktop) version would be needed for them. Level 5 was designed by the team and has not yet been reviewed by education students. The AI Helper is deliberately simple and does not represent how real AI systems fail. The Spanish and French translations have not yet been reviewed by native speakers. Lighting is not baked yet.
+The prototype has not been evaluated with children, so we cannot make claims about learning gains; the demo with university students only tells us about usability and comfort. Headset use by children must follow the manufacturer's age requirements (ages 10 and up~\cite{metaparent}) and school policy, and sessions should be short and supervised~\cite{southgate2019,yu2018}. Because of the age requirement, the second graders for whom the original board game was designed cannot use the VR version; a non-VR (desktop) version would be needed for them. Level 5 was designed by the team and has not yet been reviewed by education students. The AI Helper is deliberately simple and does not represent how real AI systems fail. The Spanish and French translations have not yet been reviewed by native speakers. Lighting is not baked yet, and frame rate and draw calls have not been measured on the headset.
 
 % ---------------------------------------------------------------------
 \section{Conclusion and Future Work}

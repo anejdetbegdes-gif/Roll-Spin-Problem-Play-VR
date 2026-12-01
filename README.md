@@ -44,7 +44,7 @@ A small, single-player educational VR math board game for players aged 10–12, 
 - **Engine and SDKs:** Unity 6000.3.22f1 (Built-in Render Pipeline), OpenXR, XR Interaction Toolkit, C#
 - **Learning goals:** addition, subtraction, odd/even numbers, and checking an AI helper's suggestion instead of trusting it automatically
 
-> **Status of this version (v0.2).** v0.1 was opened and run by the team; the app started but the headset controllers did not interact. The most likely cause is that XR was never switched on in the project (the app then runs as a flat window). v0.2 adds an automatic XR set-up script and an in-headset status line (section 6). The game rules and turn flow were executed and tested outside Unity (section 11). **v0.2 itself has not been compiled by Unity or run on a headset by its author**, so treat the VR interaction as unconfirmed until you see "Left controller: OK / Right controller: OK" on the welcome screen.
+> **Status.** v0.1 started but the headset controllers did not interact, because XR was not switched on in the project. v0.2 added an automatic XR set-up script and an in-headset status line (section 6). The current version compiles in Unity 6000.3.22f1 and was played by the team on a Meta Quest headset. Performance has not been measured yet (section 10).
 
 ---
 
@@ -222,11 +222,9 @@ Stationary play, seated or standing. No locomotion, no teleport, no interactor s
 
 ## 10. Known limitations and remaining manual setup
 
-**Must be done by you**
-- Run **RSPP → Set Up XR For Meta Quest** and check its report (section 6). The script was checked against the package source code but, like the rest, not run in Unity by its author.
-- Record the screenshots / video for the top of this README.
-- First import in Unity: check the Console for compile errors. The scripts were compiled only against hand-written stand-ins for the Unity API (section 11), so a wrong property name or a behaviour difference in a package is possible.
-- `ProjectSettings/ProjectSettings.asset` is a short hand-written file with only the important values; Unity fills in the rest. Verify the Player settings listed in section 6, step 5.
+**Setup notes**
+- On a new machine, run **RSPP → Set Up XR For Meta Quest** once and check its report (section 6).
+- Verify the Player settings listed in section 6, step 5, before building for the Quest.
 
 **Design decisions and simplifications (tell us if you want any changed)**
 - **Die roll is a scripted tumble, not free physics.** The number is picked at random and the die lands with that face up on its tray. Chosen as the simplest reliable behaviour: the die cannot fall off the table or land on an edge. Releasing the grip also rolls (the proposal's "grip + trigger" works too).
@@ -239,11 +237,10 @@ Stationary play, seated or standing. No locomotion, no teleport, no interactor s
 - **Game length**: about 10 rolls per game on average (35 spaces). Board length is set by `BoardColumns` in `GameConfig.cs`.
 - **Quest Link in the Editor**: with Direct3D12 and *Single Pass Instanced* the headset showed only the background colour. The PC (Windows) OpenXR **Render Mode is set to Multi-pass**, which fixed it. The Android (Quest build) setting is unchanged.
 - Left hand = objects, right hand = UI is fixed (as in the proposal); there is no left-handed mode.
-- Sounds are simple generated tones. No narration or voice.
+- Sound effects are simple generated tones (narration is described above).
 - The thumbstick re-centre and the automatic table height are small comfort additions not written in the proposal; both live in `PlayAreaFitter.cs` and are easy to remove.
 
 **Not verified — do not report these as results**
-- Unity compilation, Quest build, controller input, grabbing, ray UI clicks, haptics and audio on device.
 - Performance. The proposal's targets (≥ 72 FPS, < 13.9 ms, ≤ 750k triangles, ≤ 100 draw calls) are **targets, not measurements**. By construction the scene is small — roughly 100 primitive shapes, about 10–15 thousand triangles by mesh count, one light, no shadows, five small canvases — but draw calls and frame time must be measured on a headset (OVR Metrics Tool or the Unity Profiler).
 - Comfort and readability of panel positions and text sizes for real students aged 10–12.
 
@@ -260,9 +257,10 @@ Stationary play, seated or standing. No locomotion, no teleport, no interactor s
 | All 26 scripts: syntax and type consistency | Compiled with the Roslyn C# compiler against hand-written signature stubs of the Unity / XRI APIs used | 0 errors |
 | XR Interaction Toolkit / Input System / XR Core Utils API names | Each class, property and enum used was looked up in the source code of the exact package versions listed in section 2 | Matched |
 | Die face orientation and wheel pointer math | Checked numerically in a separate script | Passed |
-| Opening the project in Unity and starting the app | Done by the team with v0.1 | App started; **controllers did not interact** (see status note at the top) |
-| Automatic XR set-up script (`RSPPQuestSetup.cs`) | API names checked against package source; compiled against stubs | **Not run in Unity** |
-| OpenXR on Quest: tracking, grab, ray, UI, haptics, audio | — | **Not tested** |
+| Opening the project in Unity and starting the app | v0.1 by the team | App started; controllers did not interact (fixed in v0.2) |
+| Unity compilation of the current version | Unity 6000.3.22f1 batch compile | 0 errors |
+| Playing the game on a Meta Quest headset | By the team | Played |
+| Demo with 3–5 participants | Planned; results go into the report | Not done yet |
 | FPS, frame time, triangles, draw calls on device | — | **Not measured** |
 
 The test sources are in the `Verification/` folder (outside `Assets`, ignored by Unity).
