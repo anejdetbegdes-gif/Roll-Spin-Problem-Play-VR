@@ -10,7 +10,7 @@ A small, single-player educational VR math board game for players aged 10–12, 
 
 ## Video
 
-https://github.com/user-attachments/assets/63eeac29-b8d1-491e-bbb0-f303505da707
+https://github.com/user-attachments/assets/a15662c3-5be1-4e53-9f17-7a77255f2bac
 
 Demo video (49 s, with sound): in-game views of every step of the game, with the game's own background music. Press play above, or [download the MP4](Docs/video/RSPP_Demo.mp4).
 
