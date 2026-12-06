@@ -13,8 +13,8 @@ namespace RSPP
     /// AIHelperLogic prepared with basic C# rules (sometimes right, sometimes wrong on purpose).
     /// There is no real AI model, no network connection, and no voice.
     ///
-    /// When Robo has an idea, the student TOUCHES Robo with the LEFT hand (just reach into it) to hear
-    /// the suggestion, then judges it with the Correct / Incorrect buttons (right-hand ray).
+    /// When Robo has an idea, the student TOUCHES Robo with the LEFT hand (just reach into it) to see
+    /// the suggestion in its speech bubble, then judges it with the Correct / Incorrect buttons (right-hand ray).
     /// </summary>
     public class AIHelperRobot : MonoBehaviour
     {

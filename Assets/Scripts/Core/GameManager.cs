@@ -32,7 +32,7 @@ namespace RSPP
     ///     2 correct = 1 star. 3 correct = 2 stars. Robo takes one of the three questions.
     ///   - Every star flies into the star jar; at FINISH the stars fly out and frame the result panel.
     ///   - The wheel's BONUS segment gives a free star.
-    ///   - Sometimes Robo (the simulated AI Helper) has an idea: the player touches Robo, hears the
+    ///   - Sometimes Robo (the simulated AI Helper) has an idea: the player touches Robo, sees the
     ///     suggestion and decides if it is right.
     ///   - The game ends when the token reaches FINISH (an exact roll is not needed).
     /// All sentences come from Loc (English, Spanish, Turkish, French). Narration is English only.
@@ -304,7 +304,7 @@ namespace RSPP
 
             if (helperLogic.ShouldAppear())
             {
-                // First the student touches Robo (left hand) to hear the idea, then judges it.
+                // First the student touches Robo (left hand) to see the idea, then judges it.
                 currentSuggestion = helperLogic.MakeSuggestion(currentQuestion);
                 State = GameState.HelperAsk;
                 Panel.ShowQuestion(title, currentQuestion, false, Loc.F("robo_idea", HelperName));

@@ -32,7 +32,7 @@ We demoed the game at the Computing Showcase, where visitors played it in a Meta
 
 ![Classroom, board, wheel and Robo](Docs/screenshot_classroom.png)
 
-**3. Robo, the simulated AI Helper:** the child touches Robo with the left hand to hear its idea, then decides if Robo is right.
+**3. Robo, the simulated AI Helper:** the child touches Robo with the left hand to see its suggestion, then decides if Robo is right.
 
 ![Robo suggests an answer: Correct or Incorrect](Docs/screenshot_robo.png)
 
@@ -184,7 +184,7 @@ Stationary play, seated or standing. No locomotion, no teleport, no interactor s
 
 - **Die:** reach into it with the left hand, hold **grip** to pick it up. Press the **trigger** *or* simply release the grip to roll. The top face is the number of moves.
 - **Wheel:** hold the yellow **SPIN** knob with the left **grip** and press the **trigger**. The wheel spins and stops on Addition (+), Subtraction (-), Odd/Even, MINI (mini challenge) or BONUS.
-- **Robo (AI Helper):** stands at the front-left corner of the table. When Robo has an idea (antenna blinks, Robo waves), reach into Robo with the **left hand** to hear the suggestion, then press **Correct** or **Incorrect** with the right-hand ray. (Desktop test mode: press **T**.)
+- **Robo (AI Helper):** stands at the front-left corner of the table. When Robo has an idea (antenna blinks, Robo waves), reach into Robo with the **left hand** to see the suggestion in its speech bubble, then press **Correct** or **Incorrect** with the right-hand ray. (Desktop test mode: press **T**.)
 - **Layout:** left side = things the left hand touches (Robo, die, SPIN handle, wheel); right side = the menu panel for the right-hand ray.
 - **Token:** moves by itself; it cannot be grabbed (no sockets).
 - **Visual cues:** the die tray and the SPIN knob turn **yellow** when it is their turn to be used.
@@ -226,7 +226,7 @@ Stationary play, seated or standing. No locomotion, no teleport, no interactor s
 
 **This is not real AI.** There is no API, no language model, no network access, no speech. It is about 60 lines of C# in `Assets/Scripts/Logic/AIHelperLogic.cs` plus a robot built from boxes (`Assets/Scripts/UI/AIHelperRobot.cs`).
 
-- The robot has a name, **Robo** (`GameConfig.HelperName`), and speaks like a friendly classmate who asks for help: *"Can you help Robo check it?"*
+- The robot has a name, **Robo** (`GameConfig.HelperName`), and its speech bubble reads like a friendly classmate who asks for help (Robo has no voice): *"Can you help Robo check it?"*
 - On every second normal question, and on one question of every mini challenge, Robo has an idea instead of the answer buttons. The student touches Robo with the left hand, and Robo's bubble shows a suggestion, for example **"I think the answer is 14!"** (Change from the proposal: the suggestion used to appear by itself; touching Robo makes "asking the AI" an action the student takes.)
 - The code takes the current question, knows the real answer, and shows either the correct answer or one of the wrong choices on purpose. Suggestions come in groups of three with **exactly one wrong** suggestion in a random position, so Robo is wrong one time in three and students are sure to see its mistakes; it is never wrong twice in a row. (Play-testing showed that a pure 1-in-3 dice roll could leave Robo right five times in a row.)
 - The player presses **Correct** or **Incorrect**. Immediate feedback follows, always with the real answer, e.g. *"Great checking! You helped Robo fix a mistake. 8 plus 5 equals 13."* Robo answers kindly: *"Oops, I made a mistake. Thank you for helping me!"* When Robo was wrong, the picture explanation (ten frames) is shown.
