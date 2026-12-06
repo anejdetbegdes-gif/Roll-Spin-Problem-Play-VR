@@ -6,11 +6,10 @@
 % to Overleaf -> New Project -> Upload Project, then press Recompile.
 % IEEEtran is built into Overleaf, so no extra files are needed.
 %
-% Figures: fig_classroom.png, fig_robo.png and fig_wrong.png must be
-% uploaded next to this file (they are in-game screenshots).
-%
-% The only TODO left is the Demo and User Feedback section, which must be
-% written with the REAL results of the demo.
+% Figures: fig_classroom.png, fig_robo.png and fig_wrong.png (in-game
+% screenshots) must be uploaded next to this file. fig_demo.jpg (a showcase
+% visitor) is NOT in the public repository: the visitor agreed to the photo
+% for the report only, so it is only in the copy sent to the instructor.
 % =====================================================================
 \documentclass[conference]{IEEEtran}
 \usepackage{graphicx}
@@ -34,7 +33,7 @@ CSC 461/592 Virtual Reality, Group 10}}
 \maketitle
 
 \begin{abstract}
-We present \emph{Roll, Spin, Problem, Play}, a seated virtual reality (VR) board game for Meta Quest 2/3 that lets children practice addition, subtraction, and odd/even numbers. The game is a VR adaptation of a physical board game for second graders designed by education students (EDN 303) at our university. Because Meta Quest headsets are only for ages 10 and up, the VR version targets players aged 10--12: it keeps the original problem set and adds one harder level for this age group. The player rolls a die with the left hand, watches a game piece move, spins a wheel that selects the problem type, and answers with a pointing ray in the right hand. We added three elements to the original game: rule-based adaptive difficulty with five levels, mini challenges on star spaces, and a simulated AI Helper robot that sometimes gives a wrong answer on purpose, so that children practice checking an AI suggestion instead of trusting it. Following feedback from our EDN 303 collaborator, the helper has a name and a friendly personality, is wrong about one time in three, and mistakes are explained with ten-frame pictures. The game also offers English narration and four interface languages. We describe the design process, the implementation in Unity with OpenXR and the XR Interaction Toolkit, and the results of a demo with university students.
+We present \emph{Roll, Spin, Problem, Play}, a seated virtual reality (VR) board game for Meta Quest 2/3 that lets children practice addition, subtraction, and odd/even numbers. The game is a VR adaptation of a physical board game for second graders designed by education students (EDN 303) at our university. Because Meta Quest headsets are only for ages 10 and up, the VR version targets players aged 10--12: it keeps the original problem set and adds one harder level for this age group. The player rolls a die with the left hand, watches a game piece move, spins a wheel that selects the problem type, and answers with a pointing ray in the right hand. We added three elements to the original game: rule-based adaptive difficulty with five levels, mini challenges on star spaces, and a simulated AI Helper robot that sometimes gives a wrong answer on purpose, so that children practice checking an AI suggestion instead of trusting it. Following feedback from our EDN 303 collaborator, the helper has a name and a friendly personality, is wrong about one time in three, and mistakes are explained with ten-frame pictures. The game also offers English narration and four interface languages. We describe the design process, the implementation in Unity with OpenXR and the XR Interaction Toolkit, and the results of a demo at our university's Computing Showcase.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -151,23 +150,26 @@ The game opens in a school hallway in front of the classroom door, where the chi
 
 % ---------------------------------------------------------------------
 \section{Demo and User Feedback}
-\textbf{TODO: this section must be written with the real results of the demo.} Planned method: 3--5 university student participants each played one game (about 10 minutes) on a Meta Quest after a short explanation, then completed a feedback form with 5-point ratings for ease of the controls, readability, comfort, and fun; whether they checked Robo's answers; and open comments. Participants were adults; the game was not tested with children.
+\textbf{Method.} We ran the demo at our university's Computing Showcase on December 3, 2026. Visitors (university students and faculty, all adults) sat at a desk, received a short explanation, and played on a Meta Quest headset connected to a PC, while the desktop monitor mirrored their view (Fig.~\ref{fig:demo}). After playing, participants were invited to fill in an anonymous online form with five questions: how fun the game was (1--5), how easy four actions were (rolling the die, spinning the wheel, choosing answers with the pointer, touching Robo; five steps from ``very hard'' to ``very easy''), how easy it was to read the text and feel comfortable in the headset (1--5), what they did when Robo suggested an answer, and what we should change. The form collected no names or e-mail addresses. The game was not tested with children.
 
-% TODO example structure (fill with real numbers only):
-% Participants: N = _ (age range _), prior VR experience: _
-% Task success: _ of _ finished a full game without help.
-% Ratings (mean, 1-5): controls _, readability _, comfort _, fun _.
-% Robo: participants judged _ of _ suggestions correctly.
-% Main comments: ...
-% Changes made after the demo: ...
+\begin{figure}[t]
+\centering
+\figorplaceholder{fig_demo.jpg}{A visitor playing at the Computing Showcase}
+\caption{A visitor plays a mini challenge at the Computing Showcase; the monitor mirrors the headset view.}
+\label{fig:demo}
+\end{figure}
+
+\textbf{Results.} Two participants completed the form. Both rated the game 5 out of 5 for fun and 5 out of 5 for readability and comfort. Both rated rolling the die, spinning the wheel, and choosing answers with the pointer as ``easy''. Touching Robo was rated ``easy'' by one participant and ``OK'' by the other, which makes it the least easy action. When Robo suggested an answer, one participant checked the math before choosing Correct or Incorrect, and the other trusted Robo most of the time. One participant wrote: ``Indicate on screen which control left or right for the tasks. Change color of font for the spin label. Good game and having the robot feature was great.''
+
+\textbf{What we learned.} The core actions were easy to learn in a short session, and no participant reported discomfort. Touching Robo is the action that most needs clearer guidance, which matches the comment asking us to show on screen which hand to use for each task. One of the two participants trusted Robo instead of checking it, which shows why the helper's deliberate mistakes are useful, but also that children may need an explicit prompt to check. As next changes we plan to show a left- or right-hand icon next to each instruction and to make the SPIN label easier to read. With only two form responses from adults, these results describe usability, not learning, and cannot be generalized.
 
 % ---------------------------------------------------------------------
 \section{Discussion and Limitations}
-The prototype has not been evaluated with children, so we cannot make claims about learning gains; the demo with university students only tells us about usability and comfort. Headset use by children must follow the manufacturer's age requirements (ages 10 and up~\cite{metaparent}) and school policy, and sessions should be short and supervised~\cite{southgate2019,yu2018}. Because of the age requirement, the second graders for whom the original board game was designed cannot use the VR version; a non-VR (desktop) version would be needed for them. Level 5 was designed by the team and has not yet been reviewed by education students. The AI Helper is deliberately simple and does not represent how real AI systems fail. The Spanish and French translations have not yet been reviewed by native speakers. Lighting is not baked yet, and frame rate and draw calls have not been measured on the headset.
+The prototype has not been evaluated with children, so we cannot make claims about learning gains; the showcase demo with adult visitors only tells us about usability and comfort, and only two of them completed the feedback form. Headset use by children must follow the manufacturer's age requirements (ages 10 and up~\cite{metaparent}) and school policy, and sessions should be short and supervised~\cite{southgate2019,yu2018}. Because of the age requirement, the second graders for whom the original board game was designed cannot use the VR version; a non-VR (desktop) version would be needed for them. Level 5 was designed by the team and has not yet been reviewed by education students. The AI Helper is deliberately simple and does not represent how real AI systems fail. The Spanish and French translations have not yet been reviewed by native speakers. Lighting is not baked yet, and frame rate and draw calls have not been measured on the headset.
 
 % ---------------------------------------------------------------------
 \section{Conclusion and Future Work}
-We adapted an education students' math board game into a seated VR experience for Meta Quest, with rule-based adaptive difficulty, mini challenges, picture explanations, narration, and a friendly, fallible AI Helper that invites children to check AI answers. Future work includes a classroom study with students aged 10--12, a desktop version for second graders together with our EDN 303 collaborators, baked lighting, measured performance on the Quest, and native-speaker review of the translations.
+We adapted an education students' math board game into a seated VR experience for Meta Quest, with rule-based adaptive difficulty, mini challenges, picture explanations, narration, and a friendly, fallible AI Helper that invites children to check AI answers. Future work includes the two changes suggested at the demo (hand icons next to instructions and a clearer SPIN label), a classroom study with students aged 10--12, a desktop version for second graders together with our EDN 303 collaborators, baked lighting, measured performance on the Quest, and native-speaker review of the translations.
 
 \section*{Acknowledgment}
 We thank Hannah Terry and Bailey Clark (EDN 303) for the original game and their feedback.

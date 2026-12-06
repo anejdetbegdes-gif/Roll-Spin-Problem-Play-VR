@@ -8,6 +8,20 @@ A small, single-player educational VR math board game for players aged 10–12, 
 
 **Rationale.** The game is the VR version of *Roll, Spin, Problem, Play*, a physical math board game designed by EDN 303 students Hannah Terry and Bailey Clark. Young students practice addition, subtraction and odd/even numbers more willingly when the practice is a game they can touch: in VR they grab and roll a die, pull a handle to spin a wheel, and watch their game piece move. We added three things to the original idea: **adaptive difficulty** (questions get harder or easier with the student's answers), **mini challenges** on star spaces, and a **simulated AI Helper** robot that sometimes suggests a wrong answer on purpose, so students learn that AI tools are useful but must be checked. The player stays in one place (seated or standing) at a table, which keeps the experience comfortable and simple.
 
+## Video
+
+[![Demo video: Roll, Spin, Problem, Play](Docs/video/RSPP_Demo_thumbnail.jpg)](Docs/video/RSPP_Demo.mp4)
+
+**[Watch the demo video (49 s, MP4)](Docs/video/RSPP_Demo.mp4)**: in-game views of every step of the game, with the game's own background music.
+
+## At the UNCW Computing Showcase (December 3, 2026)
+
+We demoed the game at the Computing Showcase, where visitors played it in a Meta Quest headset and filled in our feedback form (results in the report).
+
+![Our poster at the Computing Showcase](Docs/showcase_poster.jpg)
+
+![The demo station: headset and the entrance screen on the monitor](Docs/showcase_setup.jpg)
+
 ## Screenshots
 
 **1. Entrance:** the game starts in the school hallway. The child chooses a language and enters the classroom.
@@ -260,7 +274,7 @@ Stationary play, seated or standing. No locomotion, no teleport, no interactor s
 | Opening the project in Unity and starting the app | v0.1 by the team | App started; controllers did not interact (fixed in v0.2) |
 | Unity compilation of the current version | Unity 6000.3.22f1 batch compile | 0 errors |
 | Playing the game on a Meta Quest headset | By the team | Played |
-| Demo with 3–5 participants | Planned; results go into the report | Not done yet |
+| Demo with visitors | UNCW Computing Showcase, December 3, 2026; anonymous feedback form | Fun 5/5 and comfort 5/5 from both form responses; touching Robo was the least easy action (details in the report) |
 | FPS, frame time, triangles, draw calls on device | — | **Not measured** |
 
 The test sources are in the `Verification/` folder (outside `Assets`, ignored by Unity).
@@ -272,23 +286,32 @@ The test sources are in the `Verification/` folder (outside `Assets`, ignored by
 ```
 Assets/
   Editor/RSPPQuestSetup.cs        automatic XR set-up for Quest (menu: RSPP)
+  Editor/RSPPScreenshotTour.cs    automatic README screenshots (menu: RSPP)
   Scenes/MainScene.unity          one object: "RSPP Game" (GameBootstrap)
   Scripts/
     Core/       GameBootstrap (entry point), GameManager (turn flow), GameConfig (all settings)
-    Logic/      QuestionGenerator, MathQuestion, AdaptiveDifficulty, AIHelperLogic, WheelSegment  (plain C#, no Unity)
+    Logic/      QuestionGenerator, MathQuestion, AdaptiveDifficulty, AIHelperLogic, WheelSegment, Localization  (plain C#, no Unity)
     Board/      BoardPath (spaces), PlayerToken (automatic movement)
     Interaction/ Dice, SpinWheel, WheelHandle
-    UI/         UIFactory, QuestionPanel, MainMenu, AIHelperRobot
-    XR/         XRRigBuilder (XR Origin + interactors + input), PlayAreaFitter, DesktopControls, Haptics, XRStatus
-    World/      EnvironmentBuilder (classroom, table), Shapes (meshes, materials)
-    Audio/      AudioManager
+    UI/         UIFactory, QuestionPanel, MainMenu, EntranceScreen, AIHelperRobot, LocalizedText
+    XR/         XRRigBuilder (XR Origin + interactors + input), PlayAreaFitter, ScreenFader, DesktopControls, Haptics, XRStatus, XRDiagnostics
+    World/      EnvironmentBuilder (classroom, table), Shapes (meshes, materials), StarJar, Effects
+    Audio/      AudioManager, MusicPlayer (music built by code), Narrator (English narration)
+    Dev/        ScreenshotTour
   Resources/
     Audio/      six .wav sound effects
+    Voice/      50 narration clips
     Materials/  BaseLit.mat (Standard shader base material)
 Packages/manifest.json
 ProjectSettings/
+Tools/make_voice.ps1              generates the narration clips (Windows voice, offline)
 Verification/                     tests that were run outside Unity
-Docs/                             screenshots for this README
+Docs/
+  screenshot_*.png, showcase_*.jpg  pictures for this README
+  video/                          demo video and its thumbnail
+  report/                         final report (LaTeX, IEEE format) and its figures
+  poster/                         poster (instructor's 28 x 24 in template) and its source
+  demo/                           feedback form questions
 README.md
 ```
 
@@ -302,4 +325,16 @@ README.md
 | Change number ranges or explanations | `QuestionGenerator.cs` |
 | Change the level-up / level-down rules | `AdaptiveDifficulty.cs` |
 | Change how often the helper appears or is right | constants at the top of `AIHelperLogic.cs` |
-| Change any on-screen sentence | `GameManager.cs`, `MainMenu.cs` |
+| Change any on-screen sentence | `Localization.cs` |
+
+## References
+
+The full list (16 references) is in the report, `Docs/report/RSPP_Report.tex`. The most important ones for the design:
+
+- R. S. Siegler and G. B. Ramani, "Playing linear numerical board games promotes low-income children's numerical development," *Developmental Science*, 11(5), 2008.
+- G. Makransky, T. S. Terkildsen, and R. E. Mayer, "Adding immersive virtual reality to a science lab simulation causes more presence but less learning," *Learning and Instruction*, 60, 2019.
+- R. Hunicke, "The case for dynamic difficulty adjustment in games," *Proc. ACE*, 2005.
+- D. Long and B. Magerko, "What is AI literacy? Competencies and design considerations," *Proc. CHI*, 2020.
+- D. Touretzky, C. Gardner-McCune, F. Martin, and D. Seehorn, "Envisioning AI for K-12: What should every child know about AI?" *Proc. AAAI*, 2019.
+- J. Wang, S. Liao, H. Wang, and C. Mousas, "Band Overdrive: A multi-instrument virtual reality music rhythm game," *Proc. IEEE VRW*, 2022.
+- Meta, "Parent info: Meta Quest," https://www.meta.com/quest/parent-info/ (headset age requirement).
