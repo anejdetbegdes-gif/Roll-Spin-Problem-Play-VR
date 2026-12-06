@@ -274,7 +274,7 @@ Stationary play, seated or standing. No locomotion, no teleport, no interactor s
 | Opening the project in Unity and starting the app | v0.1 by the team | App started; controllers did not interact (fixed in v0.2) |
 | Unity compilation of the current version | Unity 6000.3.22f1 batch compile | 0 errors |
 | Playing the game on a Meta Quest headset | By the team | Played |
-| Demo with visitors | UNCW Computing Showcase, December 3, 2026; anonymous feedback form | Fun 5/5 and comfort 5/5 from both form responses; touching Robo was the least easy action (details in the report) |
+| Demo with visitors | UNCW Computing Showcase, December 3, 2026: at least 5 visitors played (no exact count kept), 2 filled in the anonymous feedback form | Fun 5/5 and comfort 5/5 from both form responses; touching Robo was the least easy action (details in the report) |
 | FPS, frame time, triangles, draw calls on device | — | **Not measured** |
 
 The test sources are in the `Verification/` folder (outside `Assets`, ignored by Unity).
