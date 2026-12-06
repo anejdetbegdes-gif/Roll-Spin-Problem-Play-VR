@@ -10,9 +10,9 @@ A small, single-player educational VR math board game for players aged 10–12, 
 
 ## Video
 
-[![Demo video: Roll, Spin, Problem, Play](Docs/video/RSPP_Demo_thumbnail.jpg)](Docs/video/RSPP_Demo.mp4)
+https://github.com/user-attachments/assets/63eeac29-b8d1-491e-bbb0-f303505da707
 
-**[Watch the demo video (49 s, MP4)](Docs/video/RSPP_Demo.mp4)**: in-game views of every step of the game, with the game's own background music.
+Demo video (49 s, with sound): in-game views of every step of the game, with the game's own background music. Press play above, or [download the MP4](Docs/video/RSPP_Demo.mp4).
 
 ## At the UNCW Computing Showcase (December 3, 2026)
 
